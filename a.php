@@ -51,3 +51,20 @@ foreach($velos as $v) {
     }
 ?>
 </div>
+
+<!--  -->
+<h3>4. Afficher les prix en MAD</h3>
+<div>
+<?php
+
+    function formatPrix($centimes){
+        return (string) ($centimes /100) . "" . $centimes % 100 ." MAD"; 
+    }
+
+    
+    foreach($velos as $v) {
+        echo formatPrix($v['prix_jour']);
+        echo "<br/>";
+    }
+?>
+</div>
