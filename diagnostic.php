@@ -112,18 +112,41 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["send"])) {
     ?>
 </form>
 
+<!-- join -->
+
+<div>
+    <h3>Join</h3>
+    <?php
+    $stat = $pdo->query("
+            select 
+            locations.client,
+            velos.modele,
+            velos.prix_jour
+            from locations
+            left join velos on velos.id=locations.velo_id
+            ");
+    $ev = $stat ->fetchAll();
+
+    foreach($ev as $t) {
+            echo $t["client"] ."-----" .$t["modele"] ."-----" .$t["prix_jour"] ;
+        echo "<br>";
+    }
+        ?>
+</div>
+
 
 <!-- list -->
-<form>
+ <h3>list</h3>
+<div>
     <?php
     try {
-        
-        
+
+
         $st = $pdo->query("select * from velos;");
-        $data =  $st->fetchAll();
+        $data = $st->fetchAll();
 
 
-        foreach($data as $el) {
+        foreach ($data as $el) {
             echo $el["modele"];
             echo " - " . $el["reference"];
             echo " - " . $el["prix_jour"];
@@ -134,4 +157,4 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["send"])) {
         echo "can't connect";
     }
     ?>
-</form>
+</div>
