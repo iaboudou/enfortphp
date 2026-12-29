@@ -19,12 +19,10 @@ foreach($velos as $v) {
 
 <div>
 <?php
-
     $max = -INF;
     $plusCher = "";
-
     foreach ($velos as $v) {
-        if ($v['prix_jour'] > $max) {
+        if ($v['prix_jour'] >= $max) {
             $max = $v['prix_jour'];
             $plusCher = $v['modele'];
         }
@@ -33,3 +31,23 @@ foreach($velos as $v) {
 ?>
 </div>
     
+
+<!--  -->
+<h3>3. Filtrer par prix maximum</h3>
+<div>
+<?php
+    function filtrerParPrixMax($velos, $max) {
+        $t = [];
+        foreach($velos as $r) {
+            if ($r['prix_jour'] <= $max) {
+                array_push($t, $r);
+            }
+        }
+        return $t;
+    }
+    foreach(filtrerParPrixMax($velos, 8000) as $e) {
+        echo $e['modele'];
+        echo "<br/>";
+    }
+?>
+</div>
