@@ -4,36 +4,33 @@
 
 <h3>1. Recevoir un formulaire</h3>
 <form method="post">
-    <input type="text" name="modele" placeholder="modèle">
+    <input type="text" name="modele" pattern="VEL-.*" placeholder="modèle" value="VEL-">
     <input type="text" name="reference" placeholder="référence">
-    <input type="text" name="prix_jour" placeholder="prix par jour">
+    <input type="number" name="prix_jour" placeholder="prix par jour">
     <button type="submit" name="s">envoyer</button>
-
-
     <br>
-<?php
+    <?php
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST["s"])) {
         // echo $_POST["modele"];
         // echo $_POST['reference'];
         // echo $_POST["prix_jour"];
-
-        $d = ['modele' => $_POST["modele"], 'reference' => $_POST['reference'], 'prix_jour'=> $_POST["prix_jour"] ];
+    
+        $d = ['modele' => $_POST["modele"], 'reference' => $_POST['reference'], 'prix_jour' => $_POST["prix_jour"]];
         // echo count(validerVelo($d));
-
+    
         $er = validerVelo($d);
         if (count($er) == 0) {
             echo "c valide";
-        }else {
-            foreach($er as $r ) {
+        } else {
+            foreach ($er as $r) {
                 echo $r;
                 echo "<br/>";
             }
         }
     }
 
-
-
-    function validerVelo($data) {
+    function validerVelo($data)
+    {
         $messages = [];
         if (trim($data['modele']) === '' || trim($data['reference']) === '' || trim($data['prix_jour']) === '') {
             array_push($messages, "les champs sont obligatoires");
@@ -50,11 +47,11 @@
             if ($p < 1000 || $p > 50000) {
                 array_push($messages, "prix n'est pas valaide");
             }
-        }catch (Exception $e){
+        } catch (Exception $e) {
             array_push($messages, "prix n'est pas valaide");
         }
         return $messages;
     }
 
-?>
+    ?>
 </form>
