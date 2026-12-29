@@ -13,3 +13,23 @@ foreach($velos as $v) {
     echo "<div> " .$v['modele'] ."---"  .$v['prix_jour']  ."</div>";
 }
 ?>
+
+<!--  -->
+<h3>2. Trouver le vélo le plus cher</h3>
+
+<div>
+<?php
+
+    $max = -INF;
+    $plusCher = "";
+
+    foreach ($velos as $v) {
+        if ($v['prix_jour'] > $max) {
+            $max = $v['prix_jour'];
+            $plusCher = $v['modele'];
+        }
+    }
+    echo $plusCher;
+?>
+</div>
+    
